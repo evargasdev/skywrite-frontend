@@ -39,6 +39,8 @@ const styles = {
   "modal-shell": "z-[60] items-end justify-center bg-ink/40 p-0 sm:items-center sm:p-4 [&>div]:m-0 [&>div]:h-auto [&>div]:max-h-[calc(100dvh-0.75rem)] [&>div]:w-full [&>div]:max-w-[32rem] [&>div]:p-0 [&>div>div]:max-h-[calc(100dvh-0.75rem)] [&>div>div]:overflow-hidden [&>div>div]:rounded-t-[2px] [&>div>div]:border [&>div>div]:border-line [&>div>div]:bg-surface sm:[&>div]:my-auto sm:[&>div]:max-h-[calc(100dvh-2rem)] sm:[&>div>div]:max-h-[calc(100dvh-2rem)] sm:[&>div>div]:rounded-[2px]",
   "page-loading": "grid min-h-svh place-items-center bg-canvas",
   "pending-summary": "rounded-[2px] border border-line bg-surface transition-colors hover:border-ink [&>div]:!content-start [&>div]:!gap-2 [&>div]:!p-5 [&_strong]:text-3xl [&_strong]:font-bold [&_strong]:tracking-tight [&_strong]:text-signal",
+  "password-field": "relative [&_input]:pr-12",
+  "password-toggle": "absolute top-1/2 right-1 z-10 grid size-9 -translate-y-1/2 cursor-pointer place-items-center rounded-[2px] text-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-info",
   "player-app": "min-h-svh pb-[calc(5.3rem+env(safe-area-inset-bottom))] sm:pb-24",
   "player-search": "relative grid min-w-0 gap-2 [&_input]:min-h-[2.9rem] [&_input]:w-full [&_input]:rounded-[2px] [&_input]:border-line [&_input]:bg-white [&_input]:px-3 [&_input]:py-2.5 [&_input]:text-sm [&_input]:text-ink [&_input]:placeholder:text-faint [&_input:focus]:border-ink [&_input:focus]:outline-1 [&_input:focus]:outline-ink",
   "player-search-empty": "m-0 text-xs text-muted",
