@@ -15,6 +15,12 @@ const loginSchema = yup.object({
 
 const registerSchema = loginSchema.shape({
   name: yup.string().trim().min(1, "Escribe tu nombre.").max(255).required("Escribe tu nombre."),
+  phoneNumber: yup
+    .string()
+    .trim()
+    .min(7, "Escribe un número telefónico válido.")
+    .max(14, "El número telefónico no puede tener más de 14 caracteres.")
+    .required("Escribe tu número telefónico."),
   confirmation: yup
     .string()
     .oneOf([yup.ref("password")], "Las contraseñas no coinciden.")
@@ -32,6 +38,7 @@ export function useAuthForm() {
   const router = useRouter();
   const [mode, setMode] = useState<AuthMode>("login");
   const [name, setName] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmation, setConfirmation] = useState("");
@@ -50,7 +57,7 @@ export function useAuthForm() {
     try {
       if (mode === "register") {
         await registerSchema.validate(
-          { name, email, password, confirmation },
+          { name, phoneNumber, email, password, confirmation },
           { abortEarly: true },
         );
       } else {
@@ -71,7 +78,9 @@ export function useAuthForm() {
         headers: { "content-type": "application/json" },
         credentials: "same-origin",
         body: JSON.stringify(
-          mode === "register" ? { name: name.trim(), email, password } : { email, password },
+          mode === "register"
+            ? { name: name.trim(), phoneNumber: phoneNumber.trim(), email, password }
+            : { email, password },
         ),
       });
       const result: unknown = await response.json().catch(() => null);
@@ -92,12 +101,14 @@ export function useAuthForm() {
   return {
     mode,
     name,
+    phoneNumber,
     email,
     password,
     confirmation,
     error,
     isSubmitting,
     setName,
+    setPhoneNumber,
     setEmail,
     setPassword,
     setConfirmation,

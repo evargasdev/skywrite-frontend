@@ -8,6 +8,7 @@ export interface PaginatedResponse<T> {
 export interface PlayerProfile {
   id: string;
   name: string;
+  phoneNumber: string;
   qrToken: string;
   currentStamps: number;
   completedCards: number;

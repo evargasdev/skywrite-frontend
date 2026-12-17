@@ -11,7 +11,7 @@ export function PlayerSearch({
   id,
   value,
   onChange,
-  placeholder = "Buscar por nombre o correo",
+  placeholder = "Buscar por nombre, correo o teléfono",
 }: {
   id: string;
   value: StaffPlayer | null;

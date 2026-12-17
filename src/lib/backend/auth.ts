@@ -30,13 +30,14 @@ export function loginWithBackend(email: string, password: string) {
 
 export function registerWithBackend(
   name: string,
+  phoneNumber: string,
   email: string,
   password: string,
 ) {
   return backendRequest<LoginResponse>("auth/register", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ name, email, password }),
+    body: JSON.stringify({ name, phoneNumber, email, password }),
   });
 }
 

@@ -7,6 +7,12 @@ import { hasSameOrigin, jsonError } from "@/lib/bff/security";
 
 const registerSchema = yup.object({
   name: yup.string().trim().min(1, "Escribe tu nombre.").max(255).required("Escribe tu nombre."),
+  phoneNumber: yup
+    .string()
+    .trim()
+    .min(7, "Escribe un número telefónico válido.")
+    .max(14, "El número telefónico no puede tener más de 14 caracteres.")
+    .required("Escribe tu número telefónico."),
   email: yup.string().email("Escribe un correo válido.").max(255).required("Escribe tu correo."),
   password: yup
     .string()
@@ -33,6 +39,7 @@ export async function POST(request: Request) {
   try {
     const response = await registerWithBackend(
       parsed.name,
+      parsed.phoneNumber,
       parsed.email,
       parsed.password,
     );

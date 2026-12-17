@@ -12,12 +12,14 @@ export function LoginForm() {
   const {
     mode,
     name,
+    phoneNumber,
     email,
     password,
     confirmation,
     error,
     isSubmitting,
     setName,
+    setPhoneNumber,
     setEmail,
     setPassword,
     setConfirmation,
@@ -66,6 +68,22 @@ export function LoginForm() {
                 placeholder="Nombre"
                 required
                 value={name}
+              />
+            </div>
+          )}
+          {mode === "register" && (
+            <div className={ui("form-field")}>
+              <Label className={ui("field-label")} htmlFor="phone-number">Número telefónico</Label>
+              <TextInput
+                autoComplete="tel"
+                id="phone-number"
+                maxLength={14}
+                minLength={7}
+                onChange={(event) => setPhoneNumber(event.target.value)}
+                placeholder="Número telefónico"
+                required
+                type="tel"
+                value={phoneNumber}
               />
             </div>
           )}

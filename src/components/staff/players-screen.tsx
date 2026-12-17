@@ -117,7 +117,7 @@ export function PlayersScreen() {
             <TextInput
               id="staff-player-filter"
               onChange={(event) => changeSearch(event.target.value)}
-              placeholder="Nombre o correo"
+              placeholder="Nombre, correo o teléfono"
               value={search}
             />
           </div>
@@ -136,6 +136,7 @@ export function PlayersScreen() {
                   <span className={ui("staff-player-copy")}>
                     <strong>{player.name}</strong>
                     <span>{player.user.email}</span>
+                    <span>{player.phoneNumber}</span>
                   </span>
                   <Badge className={ui("badge")} color="success">{player.currentStamps}/10</Badge>
                 </button>
@@ -336,6 +337,7 @@ function PlayerDetailModal({
         <div>
           <h2>{player.name}</h2>
           <p>{player.user.email}</p>
+          <p>{player.phoneNumber}</p>
         </div>
       </div>
 

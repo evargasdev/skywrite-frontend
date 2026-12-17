@@ -37,6 +37,7 @@ export function ProfileScreen({ user }: { user: SessionUser }) {
             <span className={ui("eyebrow")}>Cuenta</span>
             <h2>{profile.name}</h2>
             <p>{user.email}</p>
+            <p>{profile.phoneNumber}</p>
           </div>
           <div
             className={ui("profile-qr")}
