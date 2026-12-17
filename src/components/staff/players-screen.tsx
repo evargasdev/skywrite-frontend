@@ -154,7 +154,7 @@ export function PlayersScreen() {
           />
         </>
       ) : (
-        <div className={ui("screen-stack", "col-span-full")}>
+        <>
           <div className={ui("staff-action-row")}>
             <Button className={ui("staff-primary-button")} onClick={openNewBadge}>Nueva insignia</Button>
           </div>
@@ -191,7 +191,7 @@ export function PlayersScreen() {
             totalItems={badgesTotal}
             visibleCount={badges.length}
           />
-        </div>
+        </>
       )}
 
       <StaffModal

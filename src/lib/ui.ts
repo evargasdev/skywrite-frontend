@@ -90,7 +90,7 @@ const styles = {
   "staff-player-metrics": "grid grid-cols-2 gap-3 [&>div]:grid [&>div]:gap-1 [&>div]:rounded-[2px] [&>div]:border [&>div]:border-grid [&>div]:bg-subtle [&>div]:p-3 [&_strong]:text-lg [&_strong]:text-signal",
   "staff-player-summary": "flex min-w-0 items-center gap-3 rounded-[2px] border border-line bg-subtle p-3 [&_h2]:m-0 [&_h2]:break-words [&_h2]:text-base [&_h2]:font-semibold [&_p]:mt-1 [&_p]:mb-0 [&_p]:break-all [&_p]:text-xs [&_p]:text-muted",
   "staff-primary-button": "inline-flex min-h-[2.65rem] items-center justify-center rounded-[2px] border border-ink bg-ink px-3 py-2 text-center font-mono text-xs font-medium text-white transition-colors hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-info disabled:cursor-wait disabled:opacity-60",
-  "staff-record-card": "min-w-0 overflow-hidden rounded-[2px] border border-line bg-surface transition-colors hover:border-ink [&>div]:grid [&>div]:gap-3 [&>div]:p-4",
+  "staff-record-card": "min-w-0 overflow-hidden rounded-[2px] border border-line bg-surface transition-colors hover:border-ink [&>div]:p-4",
   "staff-record-heading": "flex min-w-0 items-center justify-between gap-3 [&_h2]:mt-1 [&_h2]:mb-0 [&_h2]:break-words [&_h2]:text-base [&_h2]:font-semibold [&_h2]:tracking-tight",
   "staff-subnav": "col-span-full flex overflow-x-auto rounded-[2px] border border-line bg-subtle",
   "staff-subnav-button": "min-h-10 flex-1 cursor-pointer whitespace-nowrap px-4 py-2 font-mono text-xs text-muted transition-colors hover:bg-white focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-info aria-selected:bg-ink aria-selected:text-white",

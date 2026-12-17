@@ -43,10 +43,14 @@ export function GamesScreen() {
     <div className={ui("screen-stack")}>
       <div className={ui("screen-heading-row")}>
         <ScreenTitle title="Juegos" />
-        <Button className={ui("staff-primary-button")} onClick={openCreate}>Nuevo juego</Button>
+        <Button className={ui("staff-primary-button")} onClick={openCreate}>
+          Nuevo juego
+        </Button>
       </div>
       {games?.length === 0 ? (
-        <Card className={ui("empty-card", "xl:col-span-full")}><p className={ui("empty-copy")}>Sin juegos</p></Card>
+        <Card className={ui("empty-card", "xl:col-span-full")}>
+          <p className={ui("empty-copy")}>Sin juegos</p>
+        </Card>
       ) : (
         <div className={ui("record-list")}>
           {games?.map((game) => (
@@ -56,12 +60,22 @@ export function GamesScreen() {
                   <span className={ui("eyebrow")}>{game.slug}</span>
                   <h2>{game.name}</h2>
                 </div>
-                <Badge className={ui("badge")} color={game.isActive ? "success" : "gray"}>
+                <Badge
+                  className={ui("badge")}
+                  color={game.isActive ? "success" : "gray"}
+                >
                   {game.isActive ? "Activo" : "Inactivo"}
                 </Badge>
               </div>
               <div className={ui("staff-card-actions")}>
-                <Button className={ui("secondary-button")} color="light" onClick={() => openEdit(game)} size="xs">Editar</Button>
+                <Button
+                  className={ui("secondary-button")}
+                  color="light"
+                  onClick={() => openEdit(game)}
+                  size="xs"
+                >
+                  Editar
+                </Button>
                 <Button
                   color={game.isActive ? "warning" : "success"}
                   disabled={busyGameId === game.id}
@@ -100,21 +114,51 @@ export function GamesScreen() {
         onClose={closeForm}
         footer={
           <>
-            <Button className={ui("staff-primary-button")} disabled={isSaving} form="staff-game-form" type="submit">
+            <Button
+              className={ui("staff-primary-button")}
+              disabled={isSaving}
+              form="staff-game-form"
+              type="submit"
+            >
               {isSaving ? "Guardando..." : "Guardar"}
             </Button>
-            <Button className={ui("secondary-button")} color="light" onClick={closeForm} type="button">Cancelar</Button>
+            <Button
+              className={ui("secondary-button")}
+              color="light"
+              onClick={closeForm}
+              type="button"
+            >
+              Cancelar
+            </Button>
           </>
         }
       >
-        <form className={ui("staff-form")} id="staff-game-form" onSubmit={saveGame}>
+        <form
+          className={ui("staff-form")}
+          id="staff-game-form"
+          onSubmit={saveGame}
+        >
           <div className={ui("form-field")}>
-            <Label className={ui("field-label")} htmlFor="game-name">Nombre</Label>
-            <TextInput id="game-name" maxLength={255} onChange={(event) => setName(event.target.value)} value={name} />
+            <Label className={ui("field-label")} htmlFor="game-name">
+              Nombre
+            </Label>
+            <TextInput
+              id="game-name"
+              maxLength={255}
+              onChange={(event) => setName(event.target.value)}
+              value={name}
+            />
           </div>
           <div className={ui("form-field")}>
-            <Label className={ui("field-label")} htmlFor="game-slug">Identificador</Label>
-            <TextInput id="game-slug" maxLength={255} onChange={(event) => setSlug(event.target.value)} value={slug} />
+            <Label className={ui("field-label")} htmlFor="game-slug">
+              Identificador
+            </Label>
+            <TextInput
+              id="game-slug"
+              maxLength={255}
+              onChange={(event) => setSlug(event.target.value)}
+              value={slug}
+            />
           </div>
         </form>
       </StaffModal>
